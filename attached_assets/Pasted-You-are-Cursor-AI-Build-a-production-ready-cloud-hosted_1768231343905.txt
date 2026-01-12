@@ -1,0 +1,147 @@
+You are Cursor AI. Build a production-ready, cloud-hosted web application for Expanse Limited based EXACTLY on the specification below. Do not invent extra business requirements beyond what is written. You may make reasonable technical choices (frameworks, DB, UI library, hosting approach) to implement the listed features securely and cleanly.
+
+Company Name: Expanse Limited
+Project Name: Inventory Management System (Multi-Station Fuel Sales & Reconciliation)
+
+KEY OUTPUTS REQUIRED:
+1) A complete working system (frontend + backend) with authentication and role-based access.
+2) Database schema + migrations/seed scripts.
+3) REST API (or GraphQL) endpoints for all features below.
+4) Admin/CEO dashboards, station views, and reporting pages.
+5) Export reports to Excel and PDF.
+6) Security: encryption in transit, role permissions, audit trail, backups (implement automated backup strategy guidance + scripts).
+7) Deployment instructions (Docker compose + production notes).
+8) Tests for critical calculations and access control.
+9) Documentation: README with setup, env vars, and usage.
+
+NON-NEGOTIABLE:
+- Must support multiple filling stations (multi-station support with individual accounts and consolidated views).
+- Must support 4 user roles: Station Manager, Accountant, Admin, CEO, each with the permissions described below.
+- Must implement automated calculations, reconciliation, and discrepancy flagging/alerts.
+- Must be cloud-ready and secure.
+
+Now implement the system based on the following EXACT extracted document text (do not paraphrase it; treat it as the source of truth):
+
+---
+
+**Inventory Management System Analysis & Proposal**
+
+**1. Project Overview**
+
+The proposed system is a centralized, multi-station inventory and sales reconciliation platform designed for managing fuel sales, payments, and financial tracking across multiple filling stations.
+
+**Key Goals:**
+- Real-time tracking of fuel sales, stock levels, and daily reconciliation.
+- Role-based access control for station managers, accountants, admins, and CEOs.
+- Automated reporting to reduce manual reconciliation errors.
+- Multi-station support with individual accounts and consolidated views.
+
+**2. Current Process Analysis (Based on Provided Data)**
+
+Your current process involves manual Excel tracking with the following challenges:
+- **Data Fragmentation:** Separate sheets per station/period.
+- **Manual Calculations:** Risk of formula errors and inconsistent summaries.
+- **Limited Visibility:** No real-time oversight across stations.
+- **Time-Consuming Reconciliation:** Daily/weekly summaries require manual effort.
+
+**Common Data Points Tracked:**
+- Date, Quantity Sold, Rate, Amount
+- Payment Methods: Cash, POS, Transfers, None Sales, AIR/RTT
+- Expenses: Diesel Cost, POS Charges, Operational Expenses
+- Stock Reconciliation: Quantity Sold vs. Stock Purchased
+
+**3. Proposed System Features**
+
+**A. Station-Level Features**
+- **Daily Sales Entry:** Input quantity sold, rates, and payment breakdown.
+- **Expense Logging:** Record operational costs (POS charges, repairs, supplies).
+- **Stock Reconciliation:** Compare sold vs. purchased stock, flag discrepancies.
+- **Daily/Weekly/Monthly Reports:** Auto-generated summaries with totals and comparisons.
+
+**B. Admin & CEO Dashboard**
+- **Multi-Station Overview:** View all stations' performance in one dashboard.
+- **Real-Time Alerts:** Notify for low stock, mismatched reconciliations, or unusual transactions.
+- **Financial Summaries:** Consolidated income, expense, and profit/loss statements.
+- **Export Capabilities:** Download reports in Excel/PDF format.
+
+**C. User Roles & Permissions**
+1. **Station Manager:** Enter daily sales, view station reports.
+2. **Accountant:** Verify entries, approve reconciliations.
+3. **Admin:** Manage stations, users, and oversee all data.
+4. **CEO:** View high-level dashboards and financial summaries.
+
+**D. Automated Calculations**
+- Auto-sum of daily totals (cash, POS, transfer, etc.)
+- Stock reconciliation alerts
+- Profit/Loss calculations per station/period
+- Expense categorization and reporting
+
+**4. Benefits to Your Business**
+- **Eliminate Manual Errors:** Reduce reconciliation mistakes and time spent on Excel.
+- **Real-Time Visibility:** Monitor all stations from anywhere, anytime.
+- **Improved Decision-Making:** Access to accurate, up-to-date financial data.
+- **Scalability:** Easily add new stations without changing the system.
+- **Audit Trail:** Track all entries and changes for accountability.
+
+**5. Proposed Workflow**
+1. Station Manager logs in → enters daily sales and expenses.
+2. System auto-calculates totals and reconciles with stock.
+3. Accountant reviews and approves entries.
+4. Admin/CEO views consolidated reports and dashboards.
+5. System generates reconciliation reports for each period.
+
+**6. Technology & Security**
+- **Cloud-Based Access:** Secure login for authorized users only.
+- **Data Encryption:** All financial data encrypted in transit and at rest.
+- **Role-Based Permissions:** Ensure users only see what they need.
+- **Backup & Recovery:** Automated daily backups to prevent data loss.
+
+**7. Next Steps**
+1. **Requirement Finalization:** Confirm features and user roles.
+2. **Design & Prototyping:** Show you the interface before development.
+3. **Development & Testing:** Build the system and run UAT (User Acceptance Testing).
+4. **Training & Rollout:** Train station staff and launch the system.
+
+**8. Estimated Timeline**
+- **Phase 1:** Requirements & Design – 1 week
+- **Phase 2:** Development – 6–8 weeks
+- **Phase 3:** Testing & Training – 1 week
+- **Phase 4:** Launch & Support – Ongoing
+
+---
+
+IMPLEMENTATION GUIDANCE (you decide details, but must meet requirements):
+- Suggested stack: React (frontend) + Python FastAPI or Flask (backend) OR Node/NestJS. Use PostgreSQL.
+- Must be multi-tenant by station: each record links to a station; CEO/Admin can see all; station manager sees their station only.
+- Provide screens:
+  - Login / Forgot password
+  - Station dashboard: daily sales entry, expense logging, reconciliation view, reports
+  - Accountant dashboard: review queue, approve/reject reconciliation, reports
+  - Admin dashboard: manage stations, manage users/roles, view all data, exports
+  - CEO dashboard: consolidated KPIs, profit/loss, station comparison, alerts
+- Reporting:
+  - Daily/weekly/monthly summaries per station and consolidated
+  - Export to Excel and PDF
+- Alerts:
+  - Low stock, mismatched reconciliations, unusual transactions (define "unusual" as configurable thresholds)
+- Audit trail:
+  - Track create/update/delete actions and who performed them, with timestamps.
+- Security:
+  - JWT/session auth, password hashing, RBAC, encrypted transport (TLS in deployment), and at-rest encryption approach (DB-level or field-level where appropriate).
+- Backups:
+  - Provide a daily backup script + instructions for cloud scheduler (cron/GitHub Actions/managed service).
+- Testing:
+  - Unit tests for calculations and reconciliation logic
+  - Permission tests to ensure role restrictions
+- Deliver the full project structure with clear folders and a README.
+- Provide Docker compose for local dev and a production deployment guide.
+
+Start by:
+1) Creating the data model / schema,
+2) Defining APIs,
+3) Building the UI pages,
+4) Wiring everything end-to-end,
+5) Adding exports, alerts, and audit logs,
+6) Writing tests and documentation.
+
+Return the complete codebase with instructions to run locally and deploy.
