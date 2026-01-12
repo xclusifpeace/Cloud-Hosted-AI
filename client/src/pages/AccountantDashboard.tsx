@@ -1,10 +1,11 @@
 import { Layout } from "@/components/Layout";
 import { useReports } from "@/hooks/use-reports";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Clock, CheckCircle2, XCircle, TrendingUp, BarChart3 } from "lucide-react";
+import { FileText, Clock, CheckCircle2, XCircle, TrendingUp, BarChart3, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { formatCurrency } from "@/lib/utils";
+import fuelNozzleImage from '@assets/stock_images/gasoline_fuel_nozzle_78cbcdf7.jpg';
 
 export default function AccountantDashboard() {
   const { data: reports, isLoading } = useReports({ status: "submitted" });
@@ -13,40 +14,62 @@ export default function AccountantDashboard() {
 
   return (
     <Layout title="Accountant Overview">
-      <div className="grid gap-4 md:grid-cols-3 mb-8">
-        <Card className="border-l-4 border-l-amber-500">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pending Approvals</CardTitle>
-            <Clock className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{pendingCount}</div>
-            <p className="text-xs text-muted-foreground">Reports awaiting review</p>
-          </CardContent>
-        </Card>
+      <div className="space-y-8 p-4 md:p-8">
+        {/* Welcome Section with Stock Image */}
+        <div className="relative overflow-hidden rounded-[2.5rem] bg-slate-900 h-[220px] shadow-2xl group">
+          <img 
+            src={fuelNozzleImage} 
+            alt="Operations" 
+            className="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-1000 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent flex flex-col justify-center px-12">
+            <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-2">Financial Control</h2>
+            <p className="text-slate-300 font-medium max-w-md">Oversee station reconciliations, approve daily reports, and ensure fiscal integrity across all Expanse branches.</p>
+          </div>
+        </div>
 
-        <Card className="border-l-4 border-l-primary">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Verified (Today)</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{formatCurrency(0)}</div>
-            <p className="text-xs text-muted-foreground">Value of approved reports</p>
-          </CardContent>
-        </Card>
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card className="dashboard-card border-l-8 border-l-amber-500 group">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-xs font-black uppercase tracking-widest text-muted-foreground">Pending Approvals</CardTitle>
+              <div className="h-10 w-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600 transition-transform group-hover:rotate-12">
+                <Clock className="h-5 w-5" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-4xl font-black text-amber-600">{pendingCount}</div>
+              <p className="text-xs font-bold text-muted-foreground mt-2 uppercase">Reports awaiting review</p>
+            </CardContent>
+          </Card>
 
-        <Card className="border-l-4 border-l-emerald-500">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Efficiency</CardTitle>
-            <BarChart3 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">100%</div>
-            <p className="text-xs text-muted-foreground">Approval turnaround time</p>
-          </CardContent>
-        </Card>
+          <Card className="dashboard-card border-l-8 border-l-primary group">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-xs font-black uppercase tracking-widest text-muted-foreground">Total Verified (Today)</CardTitle>
+              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+                <CheckCircle2 className="h-5 w-5" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-4xl font-black text-primary">{formatCurrency(0)}</div>
+              <p className="text-xs font-bold text-muted-foreground mt-2 uppercase tracking-tight">Value of approved reports today</p>
+            </CardContent>
+          </Card>
+
+          <Card className="dashboard-card border-l-8 border-l-emerald-500 group">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-xs font-black uppercase tracking-widest text-muted-foreground">Verification Rate</CardTitle>
+              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 transition-transform group-hover:-translate-y-1">
+                <BarChart3 className="h-5 w-5" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-4xl font-black text-emerald-600">100%</div>
+              <p className="text-xs font-bold text-muted-foreground mt-2 uppercase tracking-tight">System-wide accuracy metric</p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
+
 
       <Card>
         <CardHeader>

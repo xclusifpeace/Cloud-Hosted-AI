@@ -88,15 +88,19 @@
 
 @layer components {
   .glass-panel {
-    @apply bg-card/80 backdrop-blur-md border border-border shadow-lg;
+    @apply bg-card/70 backdrop-blur-xl border border-white/20 shadow-2xl;
   }
   
   .dashboard-card {
-    @apply bg-card rounded-xl border border-border/50 shadow-sm p-6 hover:shadow-md transition-shadow duration-300;
+    @apply bg-card rounded-2xl border border-border/40 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 ease-out;
   }
   
   .status-badge {
-    @apply px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5;
+    @apply px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest inline-flex items-center gap-1.5 shadow-sm;
+  }
+
+  .hero-gradient {
+    @apply bg-gradient-to-br from-primary/10 via-background to-accent/5;
   }
 }
 
