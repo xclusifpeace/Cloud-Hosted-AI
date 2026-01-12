@@ -50,6 +50,8 @@ export default function CreateReport() {
   });
 
   function onSubmit(data: z.infer<typeof createReportSchema>) {
+    // Convert numeric strings to numbers if necessary, or just pass as is if schema handles it
+    // The schema expect numeric strings for decimal fields
     createReport(data, {
       onSuccess: () => {
         toast({

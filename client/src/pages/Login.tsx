@@ -49,7 +49,7 @@ export default function Login() {
         
         <Card className="border-border/50 shadow-xl">
           <CardHeader className="space-y-1 text-center pb-8">
-            <CardTitle className="text-2xl font-display">FuelFlow Enterprise</CardTitle>
+            <CardTitle className="text-2xl font-display">Expanse Limited</CardTitle>
             <CardDescription>Enter your credentials to access the system</CardDescription>
           </CardHeader>
           <CardContent>
@@ -101,7 +101,7 @@ export default function Login() {
         </Card>
         
         <p className="text-center text-sm text-muted-foreground mt-8">
-          &copy; {new Date().getFullYear()} Enterprise Fuel Systems. All rights reserved.
+          &copy; {new Date().getFullYear()} Expanse Limited. All rights reserved.
         </p>
       </motion.div>
     </div>
