@@ -9,8 +9,10 @@ import { Loader2 } from "lucide-react";
 
 import Login from "@/pages/Login";
 import ManagerDashboard from "@/pages/ManagerDashboard";
+import AccountantDashboard from "@/pages/AccountantDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
 import CreateReport from "@/pages/CreateReport";
+import Approvals from "@/pages/Approvals";
 import Reports from "@/pages/Reports";
 import NotFound from "@/pages/not-found";
 
@@ -66,6 +68,14 @@ function Router() {
         <ProtectedRoute component={CreateReport} allowedRoles={["manager"]} />
       </Route>
 
+      {/* Accountant Routes */}
+      <Route path="/accountant-dashboard">
+        <ProtectedRoute component={AccountantDashboard} allowedRoles={["accountant"]} />
+      </Route>
+      <Route path="/approvals">
+        <ProtectedRoute component={Approvals} allowedRoles={["accountant"]} />
+      </Route>
+
       {/* Admin Routes */}
       <Route path="/admin-dashboard">
         <ProtectedRoute component={AdminDashboard} allowedRoles={["admin", "ceo"]} />
@@ -80,6 +90,7 @@ function Router() {
       <Route path="/">
         {() => {
            if (user?.role === "manager") return <ManagerDashboard />;
+           if (user?.role === "accountant") return <AccountantDashboard />;
            if (["admin", "ceo"].includes(user?.role || "")) return <AdminDashboard />;
            return <Login />;
         }}
