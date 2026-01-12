@@ -15,12 +15,16 @@ async function seedDatabase() {
 
     // 1. Create Stations
     const station1 = await storage.createStation({
-      name: "Expanse Central",
-      location: "Downtown, Main St",
+      name: "Expanse Central - Lagos",
+      location: "Victoria Island, Lagos",
     });
     const station2 = await storage.createStation({
-      name: "Expanse North",
-      location: "Highway 42",
+      name: "Expanse Port Harcourt",
+      location: "Trans-Amadi, Port Harcourt",
+    });
+    const station3 = await storage.createStation({
+      name: "Expanse Abuja North",
+      location: "Maitama, Abuja",
     });
 
     // 2. Create Users
@@ -28,7 +32,7 @@ async function seedDatabase() {
       username: "ceo",
       password,
       role: "ceo",
-      name: "Chief Executive",
+      name: "Alhaji Aliko",
       stationId: null,
     });
 
@@ -36,7 +40,7 @@ async function seedDatabase() {
       username: "admin",
       password,
       role: "admin",
-      name: "System Admin",
+      name: "Oluwaseun Admin",
       stationId: null,
     });
 
@@ -44,7 +48,7 @@ async function seedDatabase() {
       username: "manager1",
       password,
       role: "manager",
-      name: "John Manager",
+      name: "Chidi Manager",
       stationId: station1.id,
     });
     
@@ -52,14 +56,16 @@ async function seedDatabase() {
       username: "accountant",
       password,
       role: "accountant",
-      name: "Jane Accountant",
+      name: "Mrs. Ngozi",
       stationId: null,
     });
 
     // 3. Create Products
     await storage.createProduct({ name: "PMS (Petrol)", type: "pms", currentPrice: "650", stationId: station1.id });
     await storage.createProduct({ name: "AGO (Diesel)", type: "ago", currentPrice: "1100", stationId: station1.id });
+    await storage.createProduct({ name: "DPK (Kerosene)", type: "dpk", currentPrice: "950", stationId: station1.id });
     await storage.createProduct({ name: "PMS (Petrol)", type: "pms", currentPrice: "655", stationId: station2.id });
+    await storage.createProduct({ name: "AGO (Diesel)", type: "ago", currentPrice: "1150", stationId: station2.id });
 
     console.log("Database seeded successfully!");
   }
@@ -219,8 +225,10 @@ export async function registerRoutes(
     res.json(stats);
   });
 
-  // Seed data on startup (fire and forget)
-  seedDatabase().catch(console.error);
+    // Seed data on startup (fire and forget)
+    // Wipe existing data if we want to refresh mock data (be careful in production)
+    // For now just seed if empty
+    seedDatabase().catch(console.error);
 
   return httpServer;
 }

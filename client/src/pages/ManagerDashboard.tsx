@@ -3,10 +3,11 @@ import { useDashboardStats } from "@/hooks/use-dashboard";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, TrendingUp, TrendingDown, AlertTriangle, DollarSign } from "lucide-react";
+import { Plus, TrendingUp, TrendingDown, AlertTriangle, Fuel } from "lucide-react";
 import { Link } from "wouter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { formatCurrency } from "@/lib/utils";
 
 export default function ManagerDashboard() {
   const { user } = useAuth();
@@ -41,10 +42,10 @@ export default function ManagerDashboard() {
           <Card className="dashboard-card border-l-4 border-l-primary">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Sales</CardTitle>
-              <DollarSign className="h-4 w-4 text-muted-foreground" />
+              <Fuel className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold font-display">${stats?.totalSales.toLocaleString()}</div>
+              <div className="text-2xl font-bold font-display">{formatCurrency(stats?.totalSales || 0)}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 +20.1% from last month
               </p>
@@ -57,7 +58,7 @@ export default function ManagerDashboard() {
               <TrendingDown className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold font-display">${stats?.totalExpenses.toLocaleString()}</div>
+              <div className="text-2xl font-bold font-display">{formatCurrency(stats?.totalExpenses || 0)}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 +4.5% from last month
               </p>
@@ -70,7 +71,7 @@ export default function ManagerDashboard() {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold font-display">${stats?.netProfit.toLocaleString()}</div>
+              <div className="text-2xl font-bold font-display">{formatCurrency(stats?.netProfit || 0)}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 +12.2% from last month
               </p>
@@ -101,11 +102,12 @@ export default function ManagerDashboard() {
                       fontSize={12} 
                       tickLine={false} 
                       axisLine={false} 
-                      tickFormatter={(value) => `$${value}`} 
+                      tickFormatter={(value) => `₦${value}`} 
                     />
                     <Tooltip 
                       cursor={{fill: 'transparent'}}
                       contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                      formatter={(value: any) => formatCurrency(value)}
                     />
                     <Bar dataKey="sales" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="expenses" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />

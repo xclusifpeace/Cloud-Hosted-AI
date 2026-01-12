@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { MapPin, Building2, TrendingUp, DollarSign } from "lucide-react";
+import { MapPin, Building2, TrendingUp, Fuel } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { api } from "@shared/routes";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { formatCurrency } from "@/lib/utils";
 
 const stationSchema = api.stations.create.input;
 
@@ -101,7 +102,7 @@ export default function AdminDashboard() {
               <CardTitle className="text-sm font-medium text-primary-foreground/80">Total Revenue</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold font-display">${stats?.totalSales.toLocaleString() || "0"}</div>
+              <div className="text-3xl font-bold font-display">{formatCurrency(stats?.totalSales || 0)}</div>
             </CardContent>
           </Card>
           
@@ -111,17 +112,17 @@ export default function AdminDashboard() {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold font-display">${stats?.totalExpenses.toLocaleString() || "0"}</div>
+              <div className="text-3xl font-bold font-display">{formatCurrency(stats?.totalExpenses || 0)}</div>
             </CardContent>
           </Card>
           
           <Card className="dashboard-card">
             <CardHeader className="pb-2 flex flex-row items-center justify-between">
               <CardTitle className="text-sm font-medium text-muted-foreground">Net Profit</CardTitle>
-              <DollarSign className="h-4 w-4 text-muted-foreground" />
+              <Fuel className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold font-display text-emerald-600">${stats?.netProfit.toLocaleString() || "0"}</div>
+              <div className="text-3xl font-bold font-display text-emerald-600">{formatCurrency(stats?.netProfit || 0)}</div>
             </CardContent>
           </Card>
           
@@ -162,7 +163,7 @@ export default function AdminDashboard() {
                   <div className="mt-4 pt-4 border-t grid grid-cols-2 gap-4">
                     <div>
                       <p className="text-xs text-muted-foreground">Today's Sales</p>
-                      <p className="font-bold text-lg">$2,450</p>
+                      <p className="font-bold text-lg">{formatCurrency(2450000)}</p>
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground">Status</p>

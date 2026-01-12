@@ -50,9 +50,35 @@ export default function CreateReport() {
   });
 
   function onSubmit(data: z.infer<typeof createReportSchema>) {
-    // Convert numeric strings to numbers if necessary, or just pass as is if schema handles it
-    // The schema expect numeric strings for decimal fields
-    createReport(data, {
+    const payload = {
+      report: {
+        ...data.report,
+        stationId: Number(data.report.stationId),
+        status: "submitted" as const,
+      },
+      sales: data.sales.map((s: any) => ({
+        ...s,
+        productId: Number(s.productId),
+        quantitySold: String(s.quantitySold),
+        rate: String(s.rate),
+        totalAmount: String(s.totalAmount),
+      })),
+      expenses: data.expenses.map((e: any) => ({
+        ...e,
+        amount: String(e.amount),
+      })),
+      inventory: data.inventory.map((i: any) => ({
+        ...i,
+        productId: Number(i.productId),
+        openingStock: String(i.openingStock),
+        addedStock: String(i.addedStock),
+        closingStock: String(i.closingStock),
+        soldStock: String(i.soldStock),
+        discrepancy: String(i.discrepancy),
+      })),
+    };
+
+    createReport(payload as any, {
       onSuccess: () => {
         toast({
           title: "Report Submitted",
@@ -60,7 +86,7 @@ export default function CreateReport() {
         });
         setLocation("/station-dashboard");
       },
-      onError: (err) => {
+      onError: (err: any) => {
         toast({
           title: "Submission Failed",
           description: err.message,
