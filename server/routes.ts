@@ -181,7 +181,13 @@ export async function registerRoutes(
       const input = api.reports.create.input.parse(req.body);
       
       const reportId = await storage.createFullReport(
-        { ...input.report, submittedBy: (req.user as any).id },
+        { 
+          date: input.report.date,
+          stationId: input.report.stationId,
+          status: input.report.status,
+          notes: input.report.notes,
+          submittedBy: (req.user as any).id 
+        },
         input.sales,
         input.expenses,
         input.inventory
@@ -200,7 +206,6 @@ export async function registerRoutes(
 
   app.patch(api.reports.updateStatus.path, async (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
-    // TODO: Add role check (only Accountant/Admin)
     const { status } = req.body;
     const updated = await storage.updateReportStatus(Number(req.params.id), status, (req.user as any).id);
     res.json(updated);

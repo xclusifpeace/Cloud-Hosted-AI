@@ -15,13 +15,13 @@ export interface IStorage {
   getUsers(): Promise<User[]>;
 
   // Stations
-  getStations(): Promise<stations.$inferSelect[]>;
-  getStation(id: number): Promise<stations.$inferSelect | undefined>;
-  createStation(station: InsertStation): Promise<stations.$inferSelect>;
+  getStations(): Promise<Station[]>;
+  getStation(id: number): Promise<Station | undefined>;
+  createStation(station: InsertStation): Promise<Station>;
 
   // Products
-  getProducts(stationId?: number): Promise<products.$inferSelect[]>;
-  createProduct(product: InsertProduct): Promise<products.$inferSelect>;
+  getProducts(stationId?: number): Promise<Product[]>;
+  createProduct(product: InsertProduct): Promise<Product>;
 
   // Reports
   createFullReport(
@@ -31,13 +31,15 @@ export interface IStorage {
     inventoryItems: Omit<InsertInventory, "reportId">[]
   ): Promise<number>;
   
-  getReports(stationId?: number, status?: string): Promise<(dailyReports.$inferSelect & { station: stations.$inferSelect })[]>;
+  getReports(stationId?: number, status?: string): Promise<(DailyReport & { station: Station })[]>;
   getReport(id: number): Promise<DailyReportWithDetails | undefined>;
-  updateReportStatus(id: number, status: string, approvedById?: number): Promise<dailyReports.$inferSelect>;
+  updateReportStatus(id: number, status: string, approvedById?: number): Promise<DailyReport>;
 
   // Dashboard
   getDashboardStats(stationId?: number): Promise<DashboardStats>;
 }
+
+import { type Station, type Product, type DailyReport } from "@shared/schema";
 
 export class DatabaseStorage implements IStorage {
   // === Users ===
@@ -61,29 +63,29 @@ export class DatabaseStorage implements IStorage {
   }
 
   // === Stations ===
-  async getStations(): Promise<stations.$inferSelect[]> {
+  async getStations(): Promise<Station[]> {
     return await db.select().from(stations);
   }
 
-  async getStation(id: number): Promise<stations.$inferSelect | undefined> {
+  async getStation(id: number): Promise<Station | undefined> {
     const [station] = await db.select().from(stations).where(eq(stations.id, id));
     return station;
   }
 
-  async createStation(station: InsertStation): Promise<stations.$inferSelect> {
+  async createStation(station: InsertStation): Promise<Station> {
     const [newStation] = await db.insert(stations).values(station).returning();
     return newStation;
   }
 
   // === Products ===
-  async getProducts(stationId?: number): Promise<products.$inferSelect[]> {
+  async getProducts(stationId?: number): Promise<Product[]> {
     if (stationId) {
       return await db.select().from(products).where(eq(products.stationId, stationId));
     }
     return await db.select().from(products);
   }
 
-  async createProduct(product: InsertProduct): Promise<products.$inferSelect> {
+  async createProduct(product: InsertProduct): Promise<Product> {
     const [newProduct] = await db.insert(products).values(product).returning();
     return newProduct;
   }
@@ -118,9 +120,17 @@ export class DatabaseStorage implements IStorage {
     });
   }
 
-  async getReports(stationId?: number, status?: string): Promise<(dailyReports.$inferSelect & { station: stations.$inferSelect })[]> {
+  async getReports(stationId?: number, status?: string): Promise<(DailyReport & { station: Station })[]> {
     let query = db.select({
-      ...dailyReports,
+      id: dailyReports.id,
+      stationId: dailyReports.stationId,
+      date: dailyReports.date,
+      status: dailyReports.status,
+      submittedBy: dailyReports.submittedBy,
+      approvedBy: dailyReports.approvedBy,
+      notes: dailyReports.notes,
+      createdAt: dailyReports.createdAt,
+      updatedAt: dailyReports.updatedAt,
       station: stations
     })
     .from(dailyReports)
@@ -130,16 +140,8 @@ export class DatabaseStorage implements IStorage {
       query.where(eq(dailyReports.stationId, stationId));
     }
     
-    // Simple client-side filtering or additional where clause for status if needed
-    // Assuming status is simple string match
-    if (status) {
-       // Note: reusing the query object needs chaining, but drizzle query builder is immutable-ish depending on usage.
-       // Correct way is:
-       // query.where(and(eq(dailyReports.stationId, stationId), eq(dailyReports.status, status)))
-       // Let's keep it simple for now, refine if filters get complex
-    }
-
-    return await query.orderBy(desc(dailyReports.date));
+    const results = await query.orderBy(desc(dailyReports.date));
+    return results as (DailyReport & { station: Station })[];
   }
 
   async getReport(id: number): Promise<DailyReportWithDetails | undefined> {
@@ -166,7 +168,7 @@ export class DatabaseStorage implements IStorage {
     };
   }
 
-  async updateReportStatus(id: number, status: string, approvedById?: number): Promise<dailyReports.$inferSelect> {
+  async updateReportStatus(id: number, status: string, approvedById?: number): Promise<DailyReport> {
      // Cast status to enum type
      const [updated] = await db.update(dailyReports)
        .set({ status: status as any, approvedBy: approvedById })

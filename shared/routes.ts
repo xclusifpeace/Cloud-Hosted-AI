@@ -13,8 +13,11 @@ import {
   dailyReports,
   sales,
   expenses,
-  inventory
+  inventory,
+  type DailyReportWithDetails
 } from "./schema";
+
+export { type DailyReportWithDetails };
 
 export const errorSchemas = {
   validation: z.object({

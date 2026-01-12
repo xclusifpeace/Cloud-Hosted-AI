@@ -68,7 +68,7 @@ export function Layout({ children, title }: LayoutProps) {
       <div className="md:hidden flex items-center justify-between p-4 border-b bg-card">
         <div className="flex items-center gap-2 text-primary">
           <Fuel className="h-6 w-6" />
-          <span className="font-display font-bold text-lg">FuelFlow</span>
+          <span className="font-display font-bold text-lg">Expanse Ltd</span>
         </div>
         <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
           {mobileMenuOpen ? <X /> : <Menu />}
@@ -86,8 +86,8 @@ export function Layout({ children, title }: LayoutProps) {
               <Fuel className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-xl leading-none">FuelFlow</h1>
-              <p className="text-xs text-muted-foreground mt-1">Station Management</p>
+              <h1 className="font-display font-bold text-xl leading-none">Expanse Ltd</h1>
+              <p className="text-xs text-muted-foreground mt-1">Inventory System</p>
             </div>
           </div>
 
